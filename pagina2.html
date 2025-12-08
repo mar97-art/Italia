@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explorar Italia</title>
+  <link rel="stylesheet" href="css/pagina2.css" />
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="menu-icon" aria-label="Abrir menú">☰</div>
+
+      <div class="traffic-lights">
+        <div class="circle green"></div>
+        <div class="circle white"></div>
+        <div class="circle red"></div>
+      </div>
+
+      <div class="search-bar">
+        <label for="busqueda" class="visually-hidden">Buscar</label>
+        <input type="text" id="busqueda" placeholder="Búsqueda" aria-label="Buscar" />
+      </div>
+
+      <!-- SELECTOR DE IDIOMA -->
+      <select id="languageSelector">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+      </select>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+      <a href="index.html" class="back-button" data-translate="regresar">← Regresar</a>
+
+      <div class="button-container">
+        <a href="#" class="explore-button" data-translate="btnCultura">Cultura</a>
+        <a href="#" class="explore-button" data-translate="btnArte">Arte</a>
+        <a href="#" class="explore-button" data-translate="btnHistoria">Historia</a>
+        <a href="#" class="explore-button" data-translate="btnGastronomia">Gastronomía</a>
+      </div>
+
+      <!-- TARJETAS -->
+      <div id="tarjetas-container">
+
+        <!-- CULTURA -->
+        <div class="tarjeta" id="cultura">
+          <h2 data-translate="tituloCultura">Cultura</h2>
+
+          <div class="slider manual-slider">
+            <div class="slides-manual">
+              <img src="imagenes/cultura1.jpg">
+              <img src="imagenes/cultura2.jpg">
+              <img src="imagenes/cultura3.jpg">
+            </div>
+          </div>
+
+          <p data-translate="textoCultura">
+            La cultura italiana es una mezcla vibrante de tradiciones, celebraciones locales,
+            gastronomía y un profundo sentido de identidad regional.
+          </p>
+        </div>
+
+        <!-- ARTE -->
+        <div class="tarjeta" id="arte">
+          <h2 data-translate="tituloArte">Arte</h2>
+
+          <div class="slider manual-slider">
+            <div class="slides-manual">
+              <img src="imagenes/arte1.jpg">
+              <img src="imagenes/arte2.jpg">
+              <img src="imagenes/arte3.jpg">
+            </div>
+          </div>
+
+          <p data-translate="textoArte">
+            Italia ha sido cuna de movimientos artísticos que cambiaron el mundo, desde el Renacimiento
+            hasta expresiones modernas.
+          </p>
+        </div>
+
+        <!-- HISTORIA -->
+        <div class="tarjeta" id="historia">
+          <h2 data-translate="tituloHistoria">Historia</h2>
+
+          <div class="slider manual-slider">
+            <div class="slides-manual">
+              <img src="imagenes/historia1.jpg">
+              <img src="imagenes/historia2.jpg">
+              <img src="imagenes/historia3.jpg">
+            </div>
+          </div>
+
+          <p data-translate="textoHistoria">
+            Italia resguarda miles de años de historia, desde el Imperio Romano hasta la Edad Media
+            y el Renacimiento.
+          </p>
+        </div>
+
+        <!-- GASTRONOMÍA -->
+        <div class="tarjeta" id="gastronomia">
+          <h2 data-translate="tituloGastronomia">Gastronomía</h2>
+
+          <div class="slider manual-slider">
+            <div class="slides-manual">
+              <img src="imagenes/gastro1.jpg">
+              <img src="imagenes/gastro2.jpg">
+              <img src="imagenes/gastro3.jpg">
+            </div>
+          </div>
+
+          <p data-translate="textoGastronomia">
+            La gastronomía italiana es famosa mundialmente por sus recetas tradicionales,
+            ingredientes frescos y sabores regionales.
+          </p>
+        </div>
+
+      </div>
+    </main>
+
+    <footer>
+      2025 Italia cultural web ES/EN
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+<script>
+/* ----- MOSTRAR TARJETAS + BOTÓN VERDE ----- */
+const botones = document.querySelectorAll(".explore-button");
+const tarjetas = document.querySelectorAll(".tarjeta");
+
+botones.forEach((btn, index) => {
+  btn.addEventListener("click", () => {
+    tarjetas.forEach(t => t.style.display = "none");
+    tarjetas[index].style.display = "block";
+
+    botones.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    tarjetas[index].scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+/* ----- TRADUCCIONES ----- */
+const translations = {
+  es: {
+    regresar: "← Regresar",
+    btnCultura: "Cultura",
+    btnArte: "Arte",
+    btnHistoria: "Historia",
+    btnGastronomia: "Gastronomía",
+    tituloCultura: "Cultura",
+    tituloArte: "Arte",
+    tituloHistoria: "Historia",
+    tituloGastronomia: "Gastronomía",
+    textoCultura: "La cultura italiana es una mezcla vibrante de tradiciones, celebraciones locales, gastronomía y un profundo sentido de identidad regional.",
+    textoArte: "Italia ha sido cuna de movimientos artísticos que cambiaron el mundo, desde el Renacimiento hasta expresiones modernas.",
+    textoHistoria: "Italia resguarda miles de años de historia, desde el Imperio Romano hasta la Edad Media y el Renacimiento.",
+    textoGastronomia: "La gastronomía italiana es famosa mundialmente por sus recetas tradicionales, ingredientes frescos y sabores regionales."
+  },
+
+  en: {
+    regresar: "← Back",
+    btnCultura: "Culture",
+    btnArte: "Art",
+    btnHistoria: "History",
+    btnGastronomia: "Gastronomy",
+    tituloCultura: "Culture",
+    tituloArte: "Art",
+    tituloHistoria: "History",
+    tituloGastronomia: "Gastronomy",
+    textoCultura: "Italian culture is a vibrant blend of traditions, local celebrations, cuisine, and a strong regional identity.",
+    textoArte: "Italy has been the cradle of artistic movements that changed the world, from the Renaissance to modern expressions.",
+    textoHistoria: "Italy preserves thousands of years of history, from the Roman Empire to the Middle Ages and the Renaissance.",
+    textoGastronomia: "Italian cuisine is world-famous for its traditional recipes, fresh ingredients, and regional flavors."
+  }
+};
+
+/* ----- CAMBIO DE IDIOMA ----- */
+function changeLanguage(lang) {
+  document.querySelectorAll("[data-translate]").forEach(el => {
+    const key = el.getAttribute("data-translate");
+    el.textContent = translations[lang][key];
+  });
+}
+
+document.getElementById("languageSelector").addEventListener("change", function () {
+  changeLanguage(this.value);
+});
+</script>
+
+</body>
+</html>
+

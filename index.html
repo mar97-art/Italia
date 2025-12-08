@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="title-text">Italia Cultural Web</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- CABECERA -->
+    <header>
+
+      <!-- Ícono menú -->
+      <div class="menu-icon" aria-label="Menú principal">☰</div>
+
+      <!-- Menú desplegable dinámico -->
+      <nav id="menu" class="hidden-menu" aria-label="Navegación principal">
+        <ul>
+          <li><a id="menu-home" href="index.html">Inicio</a></li>
+          <li><a id="menu-explore" href="pagina2.html">Explorar</a></li>
+          <li><a id="menu-contact" href="#">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Círculos bandera -->
+      <div class="traffic-lights" aria-label="Colores de la bandera italiana">
+        <div class="circle green"></div>
+        <div class="circle white"></div>
+        <div class="circle red"></div>
+      </div>
+
+      <!-- Barra búsqueda + idiomas -->
+      <div class="search-bar">
+        <label for="busqueda" class="visually-hidden">Buscar</label>
+        <input type="text" id="busqueda" placeholder="Buscar..." aria-label="Barra de búsqueda">
+
+        <div class="language-selector">
+          <label for="language" class="visually-hidden">Seleccionar idioma</label>
+          <select id="language">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- MENSAJE DE BIENVENIDA DINÁMICO -->
+    <p id="welcome-msg" class="welcome"></p>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+      <h1 id="main-title" class="title">
+        La riqueza cultural, artística, arquitectónica e histórica de Italia
+      </h1>
+
+      <div class="content">
+
+        <section class="intro-text">
+          <p id="intro-paragraph">
+            Italia, ubicada en el corazón del Mediterráneo, se destaca por su historia milenaria
+            que se remonta al Imperio Romano. Su cultura vibrante, su arte lleno de obras
+            maestras y su gastronomía deliciosa hacen de este país un destino irresistible
+            para millones de visitantes cada año.
+          </p>
+
+          <a id="explore-btn" href="pagina2.html" class="explore-btn">EXPLORAR</a>
+        </section>
+
+        <!-- Imagen -->
+        <figure class="reference-image">
+          <img src="imagenes/coliseo.jpg"
+            alt="Vista del Coliseo Romano"
+            width="600"
+            height="400"
+            loading="lazy">
+        </figure>
+      </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+      <p id="footer-text">© 2025 Italia Cultural Web | ES / EN</p>
+    </footer>
+  </div>
+
+  <!-- SCRIPTS DINÁMICOS -->
+  <script>
+    /* ------- DICCIONARIO DE TEXTOS ------- */
+    const texts = {
+      es: {
+        title: "Italia Cultural Web",
+        menuHome: "Inicio",
+        menuExplore: "Explorar",
+        menuContact: "Contacto",
+        welcome: "¡Bienvenido! Explora la cultura e historia de Italia.",
+        mainTitle: "La riqueza cultural, artística, arquitectónica e histórica de Italia",
+        paragraph:
+          "Italia, ubicada en el corazón del Mediterráneo, se destaca por su historia milenaria que se remonta al Imperio Romano. Su cultura vibrante, su arte lleno de obras maestras y su gastronomía deliciosa hacen de este país un destino irresistible para millones de visitantes cada año.",
+        exploreBtn: "EXPLORAR",
+        footer: "© 2025 Italia Cultural Web | ES / EN",
+        searchPlaceholder: "Buscar..."
+      },
+
+      en: {
+        title: "Italy Cultural Web",
+        menuHome: "Home",
+        menuExplore: "Explore",
+        menuContact: "Contact",
+        welcome: "Welcome! Explore the culture and history of Italy.",
+        mainTitle: "Italy's cultural, artistic, architectural, and historical richness",
+        paragraph:
+          "Italy, located in the heart of the Mediterranean, stands out for its ancient history dating back to the Roman Empire. Its vibrant culture, its art filled with masterpieces, and its delicious gastronomy make this country an irresistible destination for millions of visitors every year.",
+        exploreBtn: "EXPLORE",
+        footer: "© 2025 Italy Cultural Web | ES / EN",
+        searchPlaceholder: "Search..."
+      }
+    };
+
+    /* ------- MENÚ DESPLEGABLE ------- */
+    document.querySelector(".menu-icon").addEventListener("click", () => {
+      document.getElementById("menu").classList.toggle("show-menu");
+    });
+
+    /* ------- CAMBIO COMPLETO DE IDIOMA ------- */
+    function updateLanguage() {
+      const lang = document.getElementById("language").value;
+      const t = texts[lang];
+
+      document.getElementById("title-text").textContent = t.title;
+      document.getElementById("menu-home").textContent = t.menuHome;
+      document.getElementById("menu-explore").textContent = t.menuExplore;
+      document.getElementById("menu-contact").textContent = t.menuContact;
+      document.getElementById("welcome-msg").textContent = t.welcome;
+      document.getElementById("main-title").textContent = t.mainTitle;
+      document.getElementById("intro-paragraph").textContent = t.paragraph;
+      document.getElementById("explore-btn").textContent = t.exploreBtn;
+      document.getElementById("footer-text").textContent = t.footer;
+
+      document.getElementById("busqueda").placeholder = t.searchPlaceholder;
+
+      adjustCulture();
+    }
+
+    /* ------- Ajuste de color según idioma (opcional) ------- */
+    function adjustCulture() {
+      const language = document.getElementById("language").value;
+
+      if (language === "en") {
+        document.documentElement.style.setProperty("--verde", "#004d00");
+      } else {
+        document.documentElement.style.setProperty("--verde", "#008000");
+      }
+    }
+
+    /* Evento en selector */
+    document.getElementById("language").addEventListener("change", updateLanguage);
+
+    /* Cargar por defecto */
+    window.addEventListener("load", updateLanguage);
+  </script>
+
+</body>
+</html>
+
+

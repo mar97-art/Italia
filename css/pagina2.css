@@ -1,0 +1,147 @@
+:root {
+  --verde: #008000;
+  --blanco: #ffffff;
+  --rojo: #d62828;
+  --gris: #f5f5f5;
+  --texto: #333333;
+}
+
+/* GENERAL */
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background-color: var(--blanco);
+  color: var(--texto);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  border: 20px solid var(--verde);
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 2px solid var(--gris);
+  background-color: var(--blanco);
+}
+
+.menu-icon { font-size: 24px; cursor: pointer; }
+
+.traffic-lights { display: flex; gap: 8px; }
+
+.circle {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid var(--verde);
+}
+
+.green { background-color: var(--verde); }
+.white { background-color: var(--blanco); }
+.red { background-color: var(--rojo); }
+
+.search-bar input {
+  border: 2px solid var(--verde);
+  border-radius: 15px;
+  padding: 5px 10px;
+  outline: none;
+}
+
+/* MAIN */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: url("../imagenes/fondo-italia.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 20px;
+  gap: 25px;
+}
+
+/* BOTÓN REGRESAR */
+.back-button {
+  align-self: flex-start;
+  background-color: var(--rojo);
+  color: var(--blanco);
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* BOTONES PRINCIPALES */
+.button-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.explore-button {
+  padding: 18px 60px;
+  border: 3px solid var(--verde);
+  border-radius: 20px;
+  background-color: rgba(255,255,255,0.92);
+  font-weight: bold;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--texto);
+}
+
+/* TARJETAS */
+.tarjeta {
+  display: none;
+  background: rgba(255,255,255,0.92);
+  border: 3px solid var(--verde);
+  padding: 20px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 700px;
+}
+
+.manual-slider {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  scroll-snap-type: x mandatory;
+}
+
+.slides-manual {
+  display: flex;
+  gap: 10px;
+}
+
+.slides-manual img {
+  width: 100%;
+  max-width: 300px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+}
+
+/* FOOTER */
+footer {
+  padding: 10px;
+  background-color: var(--rojo);
+  color: var(--blanco);
+  text-align: center;
+
+  /* Botón seleccionado */
+.explore-button.active {
+  background-color: var(--verde) !important;
+  color: var(--blanco) !important;
+  transform: scale(1.05);
+}
+
+}

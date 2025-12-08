@@ -1,0 +1,226 @@
+/* Paleta de colores */
+:root {
+  --verde: #008000;
+  --blanco: #ffffff;
+  --rojo: #d62828;
+  --gris: #f5f5f5;
+  --texto: #333333;
+}
+
+/* Configuración base */
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background-color: var(--blanco);
+  color: var(--texto);
+}
+
+/* Contenedor principal */
+.container {
+  border: 20px solid var(--verde);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ======= CABECERA ======= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 2px solid var(--gris);
+  background-color: var(--blanco);
+  flex-wrap: wrap;
+}
+
+.menu-icon {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Círculos tipo bandera */
+.traffic-lights {
+  display: flex;
+  gap: 5px;
+}
+
+.circle {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid var(--verde);
+}
+
+.circle.green { background-color: var(--verde); }
+.circle.white { background-color: var(--blanco); }
+.circle.red { background-color: var(--rojo); }
+
+/* Barra de búsqueda + selector de idioma */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-bar input {
+  border: 2px solid var(--verde);
+  border-radius: 15px;
+  padding: 5px 10px;
+  outline: none;
+}
+
+.language-selector select {
+  border: 2px solid var(--verde);
+  border-radius: 15px;
+  padding: 5px 10px;
+  background-color: #f0f0f0;
+  color: var(--texto);
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.language-selector select:hover {
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+/* ======= CONTENIDO PRINCIPAL ======= */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Flexbox para imagen y texto */
+.content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.intro-text {
+  flex: 1 1 45%;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+
+.reference-image {
+  flex: 1 1 45%;
+  text-align: center;
+}
+
+.reference-image img {
+  width: 90%;
+  border-radius: 10px;
+  height: auto;
+}
+
+/* Botón de explorar */
+.explore-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: 2px solid var(--verde);
+  border-radius: 25px;
+  color: var(--verde);
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+/* ======= PIE DE PÁGINA ======= */
+footer {
+  background-color: var(--rojo);
+  color: var(--blanco);
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+/* ======= ACCESIBILIDAD ======= */
+.visually-hidden {
+  position: absolute;
+  left: -9999px;
+}
+
+/* ======= RESPONSIVE DESIGN ======= */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .intro-text, .reference-image {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-bar {
+    width: 100%;
+    justify-content: center;
+  }
+}  /* ← ESTA LLAVE ES LA QUE FALTABA */
+
+/* ======= MENÚ DESPLEGABLE ======= */
+.hidden-menu {
+  display: none;
+  background-color: #ffffff;
+  position: absolute;
+  top: 70px;
+  left: 20px;
+  border: 2px solid var(--verde);
+  border-radius: 10px;
+  padding: 10px;
+  z-index: 50;
+}
+
+.hidden-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hidden-menu ul li {
+  margin: 10px 0;
+}
+
+.hidden-menu ul li a {
+  text-decoration: none;
+  color: var(--verde);
+  font-weight: bold;
+}
+
+.show-menu {
+  display: block;
+}
+
+/* Mensaje bienvenida */
+.welcome {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 10px;
+  color: var(--verde);
+}
